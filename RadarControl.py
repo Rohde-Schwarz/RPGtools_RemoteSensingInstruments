@@ -1134,7 +1134,8 @@ class MeasDefFile:
                LV0        = True,
                LV1        = True, \
                NoiseT     = 6.0,
-               windfunc   = 4):
+               windfunc   = 4,
+               prefix     = ''):
         
         SpecCmp = True
         
@@ -1162,7 +1163,9 @@ class MeasDefFile:
         self.__write_to_file(output_file,'b',[timing])
         
         if timing == False:
-            self.__write_to_file(output_file,'i',[duration, 0])
+            self.__write_to_file(output_file,'i',[duration])
+            self.__write_to_file(output_file,'i',[len(prefix)+1])
+            self.__write_to_file(output_file,'b', list(prefix.encode('utf-8')) + [0])
             
         if timing == True:
             self.__write_to_file(output_file,'i',[filelen])
